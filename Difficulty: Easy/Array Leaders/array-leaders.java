@@ -1,25 +1,17 @@
 class Solution {
-    static ArrayList<Integer> leaders(int arr[]) 
-    {
-  
-        
-        // Better -> TC-O(n) , SC- O(n)
-        ArrayList<Integer> list = new ArrayList<>();
-        int n = arr.length;
-        int maxFromRight = arr[n-1];
-        list.add(maxFromRight);
-        
-        for(int i=(n-2);i>=0;i--)
-        {
-            if(arr[i] >= maxFromRight)
-            {
-                maxFromRight = arr[i];
-                list.add(maxFromRight);
-            }
-        }
-        Collections.reverse(list); 
-        return list;
-        
+    static ArrayList<Integer> leaders(int arr[]) {
+      ArrayList<Integer> ans = new ArrayList<>();
+      if(arr.length==0) return ans;
+      int maxToRight = arr[arr.length-1];
+      ans.add(maxToRight);
+      for(int i=arr.length-2;i>=0;i--){
+          if(arr[i]>=maxToRight){
+              maxToRight = arr[i];
+              ans.add(maxToRight);
+          }
+      }
+      Collections.sort(ans,(a,b)->b-a);
+      return ans;
         
     }
 }
