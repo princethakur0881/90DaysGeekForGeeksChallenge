@@ -1,34 +1,31 @@
 class Solution {
     public int maxWater(int arr[]) {
-       int left = 0, right = arr.length - 1;
-       int leftMax = 0, rightMax = 0;
-       int total = 0;
+    int n =arr.length;
+           int l =0;
+           int r =n-1;
+           int lMax = 0,rMax =0;
+           int totalWater =0;
+           while(l<r){
+   if(arr[l]<arr[r]){
+       if(arr[l]>=lMax){
+           lMax = arr[l];
+       }else{
+           totalWater += lMax -arr[l];
 
-       while (left < right) {
-
-           if (arr[left] <= arr[right]) {
-
-               if (arr[left] >= leftMax) {
-                   leftMax = arr[left];
-               } else {
-                   total += leftMax - arr[left];
-               }
-
-               left++;
-
-           } else {
-
-               if (arr[right] >= rightMax) {
-                   rightMax = arr[right];
-               } else {
-                   total += rightMax - arr[right];
-               }
-
-               right--;
-           }
        }
+       l++;
+   }
+   else{
+       if(arr[r]>=rMax){
+           rMax = arr[r];
+       }
+       else{
+           totalWater += rMax-arr[r];
+       }
+       r--;
+   }
 
-       return total;
-        
+           }
+   return totalWater;
     }
 }
